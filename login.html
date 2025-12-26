@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport元标签：适配移动端，设置宽度为设备宽度，初始缩放1.0 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 页面标题：替换为你的学号+姓名，标识作业归属 -->
+  <title>登录页 - 学号+姓名</title>
+  <!-- 引入全局样式文件：路径正确（css文件夹和login.html同级） -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <!-- 导航栏区域：显示项目名称和当前页面功能 -->
+  <div class="nav">
+    <div>Web大作业 - 电商购物车</div> <!-- 项目名称，明确系统用途 -->
+    <div>登录</div> <!-- 标识当前页面功能 -->
+  </div>
+
+  <!-- 登录表单容器：使用美化后的login-form类 -->
+  <div class="login-form">
+    <h3>用户登录</h3> <!-- 表单标题，居中显示 -->
+    
+    <!-- 用户名输入项：form-item类统一间距 -->
+    <div class="form-item">
+      <label>用户名：</label> <!-- 输入框标签，固定宽度对齐 -->
+      <!-- 用户名输入框：id为username，用于JS获取值；placeholder提示输入 -->
+      <input type="text" id="username" placeholder="请输入用户名">
+    </div>
+    
+    <!-- 密码输入项：form-item类统一间距 -->
+    <div class="form-item">
+      <label>密&nbsp;&nbsp;码：</label> <!-- 空格占位，和用户名标签宽度对齐 -->
+      <!-- 密码输入框：type为password，输入内容隐藏；id为password，用于JS获取值 -->
+      <input type="password" id="password" placeholder="请输入密码">
+    </div>
+    
+    <!-- 登录按钮项：居中显示 -->
+    <div class="form-item" style="text-align: center;">
+      <!-- 登录按钮：id为loginBtn，绑定点击事件；btn类美化样式 -->
+      <button class="btn" id="loginBtn">登录</button>
+    </div>
+    
+    <!-- 提示信息区域：id为tip，用于显示登录成功/失败提示；tip类美化样式 -->
+    <div id="tip" class="tip"></div>
+  </div>
+
+  <!-- 引入jQuery库：路径正确（js文件夹和login.html同级） -->
+  <script src="js/jquery-3.7.1.min.js"></script>
+
+  <script>
+    // jQuery入口函数：确保DOM加载完成后再执行JS，避免操作未加载的元素
+    $(function() {
+      // 为登录按钮绑定点击事件：点击按钮触发登录逻辑
+      $("#loginBtn").click(function() {
+        // 1. 获取用户输入的用户名和密码，trim()去除首尾空格（防止用户输入空字符）
+        var username = $("#username").val().trim();
+        var password = $("#password").val().trim();
+        // 获取提示信息元素，用于显示反馈
+        var tip = $("#tip");
+
+        // 2. 输入合法性校验：确保用户输入符合要求
+        // 校验1：用户名不能为空
+        if (username === "") {
+          tip.text("用户名不能为空！"); // 显示错误提示
+          return; // 终止后续代码执行，防止继续提交
+        }
+        // 校验2：密码不能为空且长度≥6位
+        if (password === "" || password.length < 6) {
+          tip.text("密码不能为空且长度≥6位！"); // 显示错误提示
+          return; // 终止后续代码执行
+        }
+
+        // 3. 模拟登录成功：无需后端，将用户名存储到localStorage（浏览器本地存储）
+        localStorage.setItem("loginUser", username);
+        // 显示登录成功提示
+        tip.text("登录成功！正在跳转...");
+        tip.css("color", "green"); // 提示文字改为绿色，区分成功/失败
+
+        // 4. 延迟1秒跳转到商品列表页：让用户看到成功提示后再跳转
+        setTimeout(function() {
+          // 跳转路径：index.html和login.html同级，路径正确
+          window.location.href = "index.html";
+        }, 1000); // 延迟1000毫秒（1秒）
+      });
+    });
+  </script>
+</body>
+</html>
